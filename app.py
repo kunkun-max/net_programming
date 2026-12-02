@@ -679,6 +679,19 @@ def api_scale_detail(code):
     })
 
 
+# ---------------- 评估域统计（只读接口） ----------------
+@app.route('/api/stats/domains')
+def api_domain_stats():
+    groups = {}
+    for s in _scales():
+        domain = s.get('domain', '未分类')
+        g = groups.setdefault(domain, {'domain': domain, 'scales': 0, 'items': 0})
+        g['scales'] += 1
+        g['items'] += len(s.get('items', []))
+    rows = sorted(groups.values(), key=lambda x: x['domain'])
+    return jsonify({'count': len(rows), 'domains': rows})
+
+
 # ---------------- 健康检查（最小可验证功能） ----------------
 @app.route('/healthz')
 def healthz():

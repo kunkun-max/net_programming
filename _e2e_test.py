@@ -112,4 +112,11 @@ sd = r.get_json()
 assert sd['id'] == 'BADL' and sd['item_count'] == 10 and len(sd['items']) == 10, sd
 assert c.get('/api/scales/NOT_EXIST').status_code == 404
 print('10. 量表详情接口通过：BADL 共', sd['item_count'], '题；未知量表返回 404')
+
+# 11 评估域统计接口
+r = c.get('/api/stats/domains')
+assert r.status_code == 200, r.status_code
+st = r.get_json()
+assert st['count'] >= 4 and sum(x['scales'] for x in st['domains']) == 21, st
+print('11. 评估域统计接口通过：共', st['count'], '个域，21 张量表')
 print('\n===== 全部端到端流程验证通过 =====')
