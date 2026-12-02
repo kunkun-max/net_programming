@@ -125,6 +125,14 @@ python _e2e_test.py
 {"id":"BADL","name":"Barthel指数","domain":"躯体功能","item_count":10,"items":[{"q":"进食","opts":[["需极大帮助",0],["需部分帮助",5],["可独立完成",10]]}]}
 ```
 
+### 评估域统计接口（/api/stats/domains）
+
+按评估域汇总量表数量与题目数，供管理端统计卡片使用：
+
+```json
+{"count":5,"domains":[{"domain":"躯体功能","scales":6,"items":52}]}
+```
+
 ## 七、与课程需求的对应关系
 
 | 需求分析中的要求 | 实现位置 |
