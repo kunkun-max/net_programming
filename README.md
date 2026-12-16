@@ -133,6 +133,16 @@ python _e2e_test.py
 {"count":5,"domains":[{"domain":"躯体功能","scales":6,"items":52}]}
 ```
 
+### 健康指导知识库接口（/api/advice）
+
+复用现有 `ADVICE_KB`，对外提供 21 条量表对应的健康指导，只读、不新增数据表。列表按量表编码升序返回：
+
+```
+GET /api/advice          -> {"count":21,"advice":[{"code":"BADL","advice":"..."}, ...]}
+GET /api/advice/BADL     -> {"code":"BADL","advice":"日常生活能力下降，建议配置照护者..."}
+GET /api/advice/NOT_EXIST -> 404 {"error":"advice not found","code":"NOT_EXIST"}
+```
+
 ## 七、与课程需求的对应关系
 
 | 需求分析中的要求 | 实现位置 |

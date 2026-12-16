@@ -119,4 +119,16 @@ assert r.status_code == 200, r.status_code
 st = r.get_json()
 assert st['count'] >= 4 and sum(x['scales'] for x in st['domains']) == 21, st
 print('11. 评估域统计接口通过：共', st['count'], '个域，21 张量表')
+
+# 12 健康指导知识库接口
+r = c.get('/api/advice')
+assert r.status_code == 200, r.status_code
+adv = r.get_json()
+assert adv['count'] == 21 and len(adv['advice']) == 21, adv['count']
+r = c.get('/api/advice/BADL')
+assert r.status_code == 200, r.status_code
+one = r.get_json()
+assert one['code'] == 'BADL' and '照护者' in one['advice'], one
+assert c.get('/api/advice/NOT_EXIST').status_code == 404
+print('12. 健康指导知识库接口通过：共', adv['count'], '条；BADL 指导可读；未知编码返回 404')
 print('\n===== 全部端到端流程验证通过 =====')
