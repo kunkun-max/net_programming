@@ -692,6 +692,22 @@ def api_domain_stats():
     return jsonify({'count': len(rows), 'domains': rows})
 
 
+# ---------------- 健康指导知识库（只读接口） ----------------
+@app.route('/api/advice')
+def api_advice_list():
+    rows = [{'code': code, 'advice': text} for code, text in ADVICE_KB.items()]
+    rows.sort(key=lambda x: x['code'])
+    return jsonify({'count': len(rows), 'advice': rows})
+
+
+@app.route('/api/advice/<code>')
+def api_advice_detail(code):
+    advice = ADVICE_KB.get(code.upper())
+    if not advice:
+        return jsonify({'error': 'advice not found', 'code': code}), 404
+    return jsonify({'code': code.upper(), 'advice': advice})
+
+
 # ---------------- 健康检查（最小可验证功能） ----------------
 @app.route('/healthz')
 def healthz():
